@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="賭けボーリング">
+    <meta name="theme-color" content="#1a73e8">
+    <title>賭けボーリングアプリ 🎳</title>
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+    <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png">
+    <link rel="apple-touch-icon" href="icon-192.png">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            color: #333;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+        
+        h1 {
+            text-align: center;
+            color: #667eea;
+            margin-bottom: 10px;
+            font-size: 32px;
+        }
+        
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 14px;
+        }
+        
+        .settings {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+        }
+        
+        .setting-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 15px;
+        }
+        
+        .setting-row:last-child {
+            margin-bottom: 0;
+        }
+        
+        label {
+            font-weight: 600;
+            color: #555;
+        }
+        
+        input[type="number"] {
+            width: 100px;
+            padding: 10px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 16px;
+            text-align: center;
+        }
+        
+        input[type="text"] {
+            padding: 10px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 16px;
+            flex: 1;
+            margin: 0 10px;
+        }
+        
+        .team-section {
+            margin-bottom: 30px;
+        }
+        
+        .team-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px 20px;
+            border-radius: 12px;
+            margin-bottom: 15px;
+        }
+        
+        .team-header h2 {
+            font-size: 24px;
+        }
+        
+        .team-total {
+            font-size: 28px;
+            font-weight: bold;
+        }
+        
+        .player-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 15px;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 10px;
+        }
+        
+        .player-name {
+            flex: 1;
+            font-weight: 600;
+            color: #333;
+        }
+        
+        .player-score {
+            width: 100px;
+        }
+        
+        button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s, opacity 0.2s;
+        }
+        
+        button:hover {
+            transform: translateY(-2px);
+            opacity: 0.9;
+        }
+        
+        button:active {
+            transform: translateY(0);
+        }
+        
+        .btn-remove {
+            background: #dc3545;
+            padding: 8px 15px;
+            font-size: 14px;
+        }
+        
+        .btn-add {
+            width: 100%;
+            margin-top: 10px;
+        }
+        
+        .result {
+            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 15px;
+            text-align: center;
+            margin-top: 30px;
+        }
+        
+        .result h2 {
+            font-size: 28px;
+            margin-bottom: 15px;
+        }
+        
+        .result-details {
+            font-size: 18px;
+            line-height: 1.8;
+        }
+        
+        .winner {
+            font-size: 32px;
+            font-weight: bold;
+            margin: 10px 0;
+        }
+        
+        @media (max-width: 600px) {
+            .container {
+                padding: 20px;
+            }
+            
+            h1 {
+                font-size: 24px;
+            }
+            
+            .setting-row {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 10px;
+            }
+            
+            input[type="number"] {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎳 賭けボーリングアプリ</h1>
+        <p class="subtitle">チーム戦のポイント計算ツール</p>
+        
+        <div class="settings">
+            <div class="setting-row">
+                <label>1ピンあたりのポイント:</label>
+                <input type="number" id="pointPerPin" value="10" min="1">
+            </div>
+        </div>
+        
+        <div class="team-section">
+            <div class="team-header">
+                <h2>チームA</h2>
+                <div class="team-total" id="teamATotal">0</div>
+            </div>
+            <div id="teamAPlayers"></div>
+            <button class="btn-add" onclick="addPlayer('A')">+ プレイヤー追加</button>
+        </div>
+        
+        <div class="team-section">
+            <div class="team-header">
+                <h2>チームB</h2>
+                <div class="team-total" id="teamBTotal">0</div>
+            </div>
+            <div id="teamBPlayers"></div>
+            <button class="btn-add" onclick="addPlayer('B')">+ プレイヤー追加</button>
+        </div>
+        
+        <div class="result" id="result" style="display: none;">
+            <h2>🏆 結果</h2>
+            <div class="result-details" id="resultDetails"></div>
+        </div>
+    </div>
+
+    <script>
+        // Service Worker登録
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('sw.js')
+                    .then(reg => console.log('Service Worker registered'))
+                    .catch(err => console.log('Service Worker registration failed'));
+            });
+        }
+
+        let playerCountA = 0;
+        let playerCountB = 0;
+        
+        // 初期プレイヤー追加
+        for (let i = 0; i < 3; i++) {
+            addPlayer('A');
+            addPlayer('B');
+        }
+        
+        function addPlayer(team) {
+            const container = document.getElementById(`team${team}Players`);
+            const count = team === 'A' ? ++playerCountA : ++playerCountB;
+            
+            const playerDiv = document.createElement('div');
+            playerDiv.className = 'player-row';
+            playerDiv.innerHTML = `
+                <input type="text" class="player-name" value="プレイヤー${count}" placeholder="名前">
+                <input type="number" class="player-score" value="0" min="0" max="300" oninput="calculate()">
+                <button class="btn-remove" onclick="removePlayer(this)">削除</button>
+            `;
+            
+            container.appendChild(playerDiv);
+            calculate();
+        }
+        
+        function removePlayer(button) {
+            button.parentElement.remove();
+            calculate();
+        }
+        
+        function calculate() {
+            const pointPerPin = parseInt(document.getElementById('pointPerPin').value) || 10;
+            
+            // チームAの計算
+            const teamAScores = Array.from(document.querySelectorAll('#teamAPlayers .player-score'))
+                .map(input => parseInt(input.value) || 0);
+            const teamATotal = teamAScores.reduce((sum, score) => sum + score, 0);
+            document.getElementById('teamATotal').textContent = teamATotal;
+            
+            // チームBの計算
+            const teamBScores = Array.from(document.querySelectorAll('#teamBPlayers .player-score'))
+                .map(input => parseInt(input.value) || 0);
+            const teamBTotal = teamBScores.reduce((sum, score) => sum + score, 0);
+            document.getElementById('teamBTotal').textContent = teamBTotal;
+            
+            // 結果表示
+            const difference = Math.abs(teamATotal - teamBTotal);
+            const points = difference * pointPerPin;
+            
+            const resultDiv = document.getElementById('result');
+            const resultDetails = document.getElementById('resultDetails');
+            
+            if (teamATotal === 0 && teamBTotal === 0) {
+                resultDiv.style.display = 'none';
+                return;
+            }
+            
+            resultDiv.style.display = 'block';
+            
+            if (teamATotal > teamBTotal) {
+                resultDetails.innerHTML = `
+                    <div class="winner">🎉 チームA の勝利！</div>
+                    <div>スコア差: ${difference}ピン</div>
+                    <div>チームBはチームAに <strong>${points.toLocaleString()}ポイント</strong> 支払います</div>
+                `;
+            } else if (teamBTotal > teamATotal) {
+                resultDetails.innerHTML = `
+                    <div class="winner">🎉 チームB の勝利！</div>
+                    <div>スコア差: ${difference}ピン</div>
+                    <div>チームAはチームBに <strong>${points.toLocaleString()}ポイント</strong> 支払います</div>
+                `;
+            } else {
+                resultDetails.innerHTML = `
+                    <div class="winner">🤝 引き分け！</div>
+                    <div>両チーム同点です</div>
+                `;
+            }
+        }
+        
+        // ポイント設定変更時に再計算
+        document.getElementById('pointPerPin').addEventListener('input', calculate);
+    </script>
+</body>
+</html>
